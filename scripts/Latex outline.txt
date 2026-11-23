@@ -34,7 +34,7 @@
 \title{Understanding emotional and health indicators underlying the burnout risk of healthcare workers (2024)}
 \subtitle{Authors: Elçin Güveyi, et al.}
 \author{Zack, Jack, and Sam}
-\institute{OSU Department of Statistics PhD Student}
+\institute{OSU Department of Statistics}
 \date{December 1, 2026}
 
 \begin{document}
@@ -65,13 +65,6 @@
         \end{itemize}
         \item \textbf{Primary Goal:} Compare group means after controlling for a continuous nuisance variable (\textit{covariate})
         \item \textbf{Example:} Testing treatment group means in a randomized trial while controlling for patient age
-    \end{itemize}
-\end{frame}
-
-\begin{frame}{Authors' Rationale for ANCOVA}
-    \begin{itemize}
-        \item \textbf{Authors' Definition:} “ANCOVA analysis helps to find out how a variable, called covariate, affects model prediction success on a continuous dependent variable with grouping based on a categorical independent variable.”
-        \item \textbf{Stated Purpose:} “After obtaining regression results, variables that are likely to be covariants were checked with ANCOVA.”
         \item \textbf{Software:} R package \texttt{jmv} (jamovi)
     \end{itemize}
 \end{frame}
