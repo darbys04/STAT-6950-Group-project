@@ -448,5 +448,8 @@ if (require("ggplot2")) {
 
 # this is done using the corrplot and the 'see' packages
 cor_matrix <- cor(sig_variables)
-corrplot(cor_matrix, method = 'number', type = 'lower',diag = FALSE, tl.cex = 0.8, number.cex = 0.8, cl.cex = 0.8, title = "Correlation Matrix for \"Significant\" predictors")
+correlation_matrix <- corrplot(cor_matrix, method = 'number', type = 'lower',diag = FALSE, tl.cex = 0.8, number.cex = 0.8, cl.cex = 0.8, title = "Correlation Matrix for \"Significant\" predictors"); correlation_matrix
+
+
+
 ```

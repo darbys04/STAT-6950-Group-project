@@ -48,7 +48,16 @@
 \section{Introduction}
 
 \begin{frame}{Data Description}
-    
+    \begin{itemize}
+\item Medical staff members used a diary tool to monitor the well-being of healthcare workers
+\item The 'diary tool' consists of 37 questionnaire items, 26 of which have ordinal slide ratings from  10 to -10
+    \begin{itemize}
+    \item This can be viewed in a similar way to a sliding scale for 'Strongly Disagree' all the way to 'Strongly Agree'
+    \item the entries for the other variables are indicators, 1 for "yes" and 0 for "no"
+    \end{itemize}
+\item For example, the 'burnout' slider is evaluated based on where a given worker lands on the scale of "feeling energized and rewarded" to "feeling exhausted and unproductive"
+\item 220 diary entries across 73 unique participants
+    \end{itemize}
 \end{frame}
 
 % --- SECTION 2 ---
@@ -128,6 +137,12 @@
     \end{itemize}
 \end{frame}
 
+\begin{frame}
+ \begin{figure}
+ \centering
+        \includegraphics[width=0.7\textwidth]{Jack_Correlation-Matrix.png}
+ \end{figure}
+\end{frame}
 % --- SECTION 4 ---
 \section{Conclusion}
 
