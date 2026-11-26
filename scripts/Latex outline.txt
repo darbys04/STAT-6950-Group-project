@@ -47,21 +47,136 @@
 % --- SECTION 1 ---
 \section{Introduction}
 
+\begin{frame}{Study Motivation}
+\begin{itemize} 
+    \item "Burnout is defined as a psychological syndrome that emerges from work-related chronic stress." \cite{WHO}
+
+    \item "The aim of this study was to explore the correlations between various wellbeing and mental health factors and burnout, to provide a clearer understanding of the struggles of staff reporting this experience."\cite{1}
+
+    \item The researchers conclude that burnout can be predicted by a small set of emotional and wellbeing factors, and suggest that attention to these significant predictors could form the basis for wellbeing programs.
+    
+\end{itemize}
+\end{frame}
+
 \begin{frame}{Data Description}
     \begin{itemize}
-\item Medical staff members used a diary tool to monitor the well-being of healthcare workers
-\item The 'diary tool' consists of 37 questionnaire items, 26 of which have ordinal slide ratings from  10 to -10
+        \item Researchers used a web-based self-monitoring and wellbeing screening diary called 'My Personal Wellbeing' 
+        \begin{itemize}
+            \item Consists of 26 wellbeing factors
+            \begin{itemize}
+                \item Some rated on a scale from -10 to +10 (Negative to Positive)
+                \item Some answered as a yes/no checkbox.
+            \end{itemize}
+        \end{itemize}
+        \item Response variable \textbf{burnout} was measured using the \textbf{work satisfaction} factor
+        \begin{itemize}
+            \item -10 feeling exhaused and burnt out by work
+            \item  +10 feeling energized and rewarded by work
+        \end{itemize}
+    \end{itemize}
+    
+\end{frame}
+
+\begin{frame}{Participants Description}
     \begin{itemize}
-    \item This can be viewed in a similar way to a sliding scale for 'Strongly Disagree' all the way to 'Strongly Agree'
-    \item the entries for the other variables are indicators, 1 for "yes" and 0 for "no"
+        \item Recruitment lasted from Jan 2021 to Apr 2022
+        \item NHS and social care professionals in North East England and North Cumbria 
+        \item 73 participants with 219 total entries in the final dataset. 
+        \begin{itemize}
+        \item All participants had at least 2 entries
+        \end{itemize}
     \end{itemize}
-\item For example, the 'burnout' slider is evaluated based on where a given worker lands on the scale of "feeling energized and rewarded" to "feeling exhausted and unproductive"
-\item 220 diary entries across 73 unique participants
-    \end{itemize}
+    
+\end{frame}
+
+\begin{frame}{What did we try to reproduce}
+\begin{enumerate}
+    \item Multiple Linear Regression analysis
+    \begin{enumerate}
+        \item To see which emotions are associated with burnout
+    \end{enumerate}
+    \item 5-Fold Cross Validation
+    \begin{enumerate}
+        \item To see if the model can predict a withheld burnout score
+    \end{enumerate}
+    \item Spearman Correlation and Variance Inflation Factors
+    \begin{enumerate}
+        \item To see if predictors are correlated with each other
+    \end{enumerate}
+\end{enumerate}
 \end{frame}
 
 % --- SECTION 2 ---
 \section{Regression}
+
+\begin{frame}{Jack's Stuff, Presumably}
+
+\end{frame}
+
+\begin{frame}{What is k-fold Cross Validation?}
+\begin{itemize}
+    \item Machine Learning technique used to examine how well a model can predict new, independent data
+    \begin{itemize}
+        \item Split data into k bins. Over multiple rounds, hide one of the bins, and see how well the other  k-1 bins predict that hidden data.
+    \end{itemize}
+    \item \textbf{Primary Goal:} Estimate performance on new data, and prevent overfitting.
+    \item \textbf{Software:} R package caret
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Method: Repeated 5-fold Cross Validation}
+\begin{itemize}
+    \item The researchers used a 5-fold cross validation and performed 10 iterations
+    \begin{itemize}
+        \item It is unclear from the article whether they performed the cross validation before or after dropping the regressors they deemed not statistically significant
+    \end{itemize}
+    \item    They calculated an $R^2$ for each of the 50 rounds, then took the average $R^2$ over all rounds
+    \begin{itemize}
+        \item They reported a final average $R^2$ of 0.71, and concluded that "more than 70\% of the variance in burnout as described by extent of work satisfaction can be explained by the independent variables ." 
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{journal.pone.0302604.t003.PNG}
+    \caption{Reported Cross Validation Averages}
+    \label{fig:placeholder}
+\end{figure}
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Replication: Cross Validation Discrepancies}
+\begin{itemize}
+
+\item Attempted  to replicate their cross validation using two different models: 
+\begin{itemize}
+    \item (1) which matched the variables Jack's model reported as significant $R^2=0.51$
+\end{itemize}
+\begin{itemize}
+    \item (2) which matched the variables that were deemed significant from the paper $R^2=0.54$
+\end{itemize}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{13ModelCV.png}
+    \caption{R Output using Model (2)}
+    \label{fig: R Output using model (2)}
+\end{figure}
+
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Methodological Critique: Cross Validation}
+\begin{itemize}
+    \item \textbf{Unclear whether diary entries or workers were hidden}
+    \begin{itemize}
+        \item The researchers don't specify if they held out subjects (73) or specific diary entries (219)
+        \item If just entries were held out, then they would potentially be performing cross validation on diary entries from the same person with that person's other entries
+    \end{itemize}
+    \item \textbf{The authors did not specify what setting of caret::$R^2$ they used to get 0.71}
+    \begin{itemize}
+        \item The default setting gives the squared correlation between predicted and observed burnout scores.
+        \item This is not necessarily the proportion of variance in burnout explained by the model, as they claim.
+    \end{itemize}
+\end{itemize}
+\end{frame}
 
 % --- SECTION 3 ---
 \section{ANCOVA}
