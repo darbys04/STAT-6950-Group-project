@@ -108,10 +108,43 @@
 
 % --- SECTION 2 ---
 \section{Regression}
-
-\begin{frame}{Jack's Stuff, Presumably}
-
+\begin{frame} {Regression Slide 1 }
+\begin{itemize}
+    \item The fitted regression model uses a selection of 8 of the "wellbeing" factors, determined by selecting the predictors that resulted in a test-statistic that when subjected to a t-test produced a p-value of less than 0.05
+ \item burnout--ordinally scaled from -10 to 10-- serves as the response variable
+     \item the predictor variables are apathetic (A), depression (D),self-compassion (SC), compassion\_fatigue (CF), mental\_wellbeing (MW), receptive (RE), and connectedness (CO)
+      \begin{itemize}
+          \item the binary/indicator variables are depression, receptive, and connectedness
+          \item the remaining variables are ordinally scaled
+      \end{itemize}
+      \item define the response $Y_i$ as the true burnout score for journal entry i (they have multiple journal entries per person but do not use any sort of weighting to adjust)
+ \end{itemize}
 \end{frame}
+
+\begin{frame} {Regression Slide 2}
+\begin{itemize}
+    \item Define the binary variables as $\textbf{U}=(U_D,U_{RE},U_{CO})$
+    \item define the ordinal predictors as $\textbf{X} = (X_{A}, X_{SC}, X_{CF}, X_{MW})$
+    \item then, our regression model is such that $Y_i=\beta_0+\beta_AX_{Ai}+\beta_{SC}X_{SCi}+\beta_{CF}X_{CFi}+\beta_{MW}X_{Mwi}+\beta_DU_{Di}+\beta_{RE}U_{REi}+\beta_{CO}U_{COi} + \epsilon_i, \epsilon_i \overset{iid} \sim N(0, \sigma^2)$
+    \item it would have been more appropriate to use a weighted regression model such that there are $j$ journal entries for each individual $i$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Regression Slide 3}
+    \begin{columns}[c]
+        \begin{column} {0.6 \textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{36ModelVIF.png}
+        \end{column}
+        \begin{column}{0.4\textwidth}
+            \begin{itemize}
+                \item The questionnaire--consisting of 37 items--prompted the researchers to initially fit a model for burnout on the remaining 36
+                \item A histogram with the variance inflation factors binned into groups is provided on the left
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
 
 \begin{frame}{What is k-fold Cross Validation?}
 \begin{itemize}
