@@ -189,6 +189,8 @@ The remaining predictor variables are:
 burnout_reduced.one.lm <- lm(burnout ~., data = sig_variables)
 
 summary(burnout_reduced.one.lm)
+# obtaining the variance inflation factors for the predictor variables in the model
+vif(burnout_reduced.one.lm)
 ```
 
 # Sam
@@ -452,3 +454,17 @@ correlation_matrix <- corrplot(cor_matrix, method = 'number', type = 'lower',dia
 
 
 ```
+```{r}
+# jack preisser
+
+# drop connectedness from the dataframe with the "significant" variables
+sig_variables_no_receptive <- sig_variables %>% select(-receptive)
+
+model.without.receptive <- lm(burnout ~., data = sig_variables_no_receptive)
+
+
+anova(model.without.receptive, burnout_reduced.one.lm)
+# under the logic they provided, we should 'get rid of receptive,' because the F-statistic to determine whether receptive is useful in the model produces a p-value that is greater than .05
+```
+
+

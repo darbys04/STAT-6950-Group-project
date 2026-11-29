@@ -108,29 +108,103 @@
 
 % --- SECTION 2 ---
 \section{Regression}
+
 \begin{frame} {Regression Slide 1 }
 \begin{itemize}
-    \item The fitted regression model uses a selection of 8 of the "wellbeing" factors, determined by selecting the predictors that resulted in a test-statistic that when subjected to a t-test produced a p-value of less than 0.05
+    \item The fitted regression model uses a selection of 8 of the "wellbeing" factors, determined by selecting the predictors that when subjected to a t-test produced a p-value of less than 0.05
  \item burnout--ordinally scaled from -10 to 10-- serves as the response variable
      \item the predictor variables are apathetic (A), depression (D),self-compassion (SC), compassion\_fatigue (CF), mental\_wellbeing (MW), receptive (RE), and connectedness (CO)
       \begin{itemize}
           \item the binary/indicator variables are depression, receptive, and connectedness
           \item the remaining variables are ordinally scaled
       \end{itemize}
-      \item define the response $Y_i$ as the true burnout score for journal entry i (they have multiple journal entries per person but do not use any sort of weighting to adjust)
  \end{itemize}
 \end{frame}
 
 \begin{frame} {Regression Slide 2}
 \begin{itemize}
+\item define the response $Y_j$ as the true burnout score for journal entry 
+\begin{itemize}
+\item while this can be seen as a 'mixed model', it is not analyzed as so; no-grouping for journal entries for each person $i$
+\end{itemize}
     \item Define the binary variables as $\textbf{U}=(U_D,U_{RE},U_{CO})$
     \item define the ordinal predictors as $\textbf{X} = (X_{A}, X_{SC}, X_{CF}, X_{MW})$
-    \item then, our regression model is such that $Y_i=\beta_0+\beta_AX_{Ai}+\beta_{SC}X_{SCi}+\beta_{CF}X_{CFi}+\beta_{MW}X_{Mwi}+\beta_DU_{Di}+\beta_{RE}U_{REi}+\beta_{CO}U_{COi} + \epsilon_i, \epsilon_i \overset{iid} \sim N(0, \sigma^2)$
-    \item it would have been more appropriate to use a weighted regression model such that there are $j$ journal entries for each individual $i$
+    \item their regression model is $Y_j=\beta_0+\beta_AX_{Aj}+\beta_{SC}X_{SCj}+\beta_{CF}X_{CFj}+\beta_{MW}X_{Mwj}+\beta_DU_{Dj}+\beta_{RE}U_{REj}+\beta_{CO}U_{COj} + \epsilon_j, \epsilon_j \overset{ind} \sim N(0, \sigma^2)$
+    \begin{itemize}
+        \item a model taking into account weights for the average score for a person would be $\bar{Y}_{i\bullet}=\beta_0+\beta_A\bar{X}_{Ai\bullet}+\beta_{SC}\bar{X}_{SCi\bullet}+\beta_{CF}\bar{X}_{CFi\bullet}+\beta_{MW}\bar{X}_{MWi\bullet}+\beta_D\bar{U}_{Di \bullet} + \beta_{RE}\bar{U}_{REi\bullet}+\beta_{CO}U_{COi\bullet}+\epsilon_{i\bullet}, \epsilon_{i \bullet} \overset{ind} \sim N(0, \sigma_i^2)
+        $
+    \end{itemize}
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Regression Slide 3}
+\begin{frame} {Variance Inflation in the Model}
+\begin{columns}[c]
+\begin{column}{0.5 \textwidth}
+\begin{itemize}
+    \item receptive and connectedness have the highest variance inflation factors
+\end{itemize}
+    
+    \end{column}
+    \begin{column}{0.5 \textwidth}
+\begin{center}
+    \begin{tabular}{|| c c ||}
+    \hline
+    Variable & VIF \\ [0.5ex]
+    \hline\hline
+    apathetic & 1.671 \\
+    compassion\_fatigue & 1.930 \\
+    depression & 1.162 \\
+    connectedness & 2.483 \\
+    self\_compassion & 1.151 \\
+    mental\_wellbeing & 1.929 \\
+    receptive & 2.476 \\ [1ex]
+    \hline
+    \end{tabular}
+\end{center}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame} {Correlation Matrix}
+\begin{columns}[c]
+    % Left-column: Figure
+    \begin{column}{0.5 \textwidth}
+ \begin{figure}
+ \centering
+        \includegraphics[width = \linewidth]{Jack_Correlation-Matrix.png}
+ \end{figure}
+ \end{column}
+ \begin{column}{0.5 \textwidth}
+ % Right-column: bullet points
+    \begin{itemize}
+        \item the correlation matrix for the variables in the model is shown
+        \begin{itemize}
+            \item this is a triangular matrix without the diagonal 
+        \end{itemize}
+        \item strongest correlation between receptive and connectedness $(r_{RE,CO}=0.77)$
+        \item strongest negative correlation is between depression and burnout $(r_{D,B}=-0.40)$
+        \item consider dropping connectedness or receptive from the model
+    \end{itemize}
+    \end{column}
+ \end{columns}
+\end{frame}
+\begin{frame}{F-test for receptive}
+  \begin{center}
+    \begin{tabular}{|| c c c c c c c||}
+    \hline
+     & Res.Df & Rss & Df & Sum of Sq & F & Pr(\>F) \\
+     \hline\hline
+     no receptive & 212 & 2489.3 & NA & NA & NA & NA \\
+     with receptive & 211 & 2445.8 & 1 & 43.542 & 3.7564 & 0.05394\\
+     \hline\hline
+    \end{tabular}
+\end{center}
+\begin{itemize}
+    \item under the logic the researchers use, we would want to get rid of receptive because the F-test for the model with receptive against the model without receptive provides a p-value that is greater than .05
+    \item the p-value = 0.05 threshold should not be looked at in such a rigid manner
+\end{itemize}
+\end{frame}
+\begin{frame}{Variance Inflation Factors from the Original Model}
     \begin{columns}[c]
         \begin{column} {0.6 \textwidth}
             \centering
@@ -140,11 +214,11 @@
             \begin{itemize}
                 \item The questionnaire--consisting of 37 items--prompted the researchers to initially fit a model for burnout on the remaining 36
                 \item A histogram with the variance inflation factors binned into groups is provided on the left
+                \item perhaps receptive or connectedness could be dropped from the model to see if the fit would be different withoiut the two variables together
             \end{itemize}
         \end{column}
     \end{columns}
 \end{frame}
-
 
 \begin{frame}{What is k-fold Cross Validation?}
 \begin{itemize}
@@ -285,12 +359,7 @@
     \end{itemize}
 \end{frame}
 
-\begin{frame}
- \begin{figure}
- \centering
-        \includegraphics[width=0.7\textwidth]{Jack_Correlation-Matrix.png}
- \end{figure}
-\end{frame}
+
 % --- SECTION 4 ---
 \section{Conclusion}
 
