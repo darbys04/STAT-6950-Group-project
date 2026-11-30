@@ -215,7 +215,7 @@
         \item They reported a final average $R^2$ of 0.71, and concluded that "more than 70\% of the variance in burnout as described by extent of work satisfaction can be explained by the independent variables ." 
 \begin{figure}
     \centering
-    \includegraphics[width=1\linewidth]{journal.pone.0302604.t003.PNG}
+    \includegraphics[width=1\linewidth]{JournalCVReported.PNG}
     \caption{Reported Cross Validation Averages}
     \label{fig:placeholder}
 \end{figure}
