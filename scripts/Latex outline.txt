@@ -180,16 +180,13 @@
     \begin{column}{0.5 \textwidth}
  \begin{figure}
  \centering
-        \includegraphics[width = \linewidth]{Jack_Correlation_Matrix_Fixed_Title.png}
+        \includegraphics[width = 1\linewidth]{Jack_Correlation_Matrix_Fixed_Title.png}
  \end{figure}
  \end{column}
  \begin{column}{0.5 \textwidth}
  % Right-column: bullet points
     \begin{itemize}
-        \item The correlation matrix for the variables in the model is shown
-        \begin{itemize}
-            \item This is a triangular matrix without the diagonal 
-        \end{itemize}
+        \item See the correlation matrix (triangular matrix without the diagonal) for the variables in the model to the left
         \item Strongest correlation between receptive and connectedness $(r_{RE,CO}=0.77)$
         \item Strongest negative correlation is between depression and burnout $(r_{D,B}=-0.40)$
     \end{itemize}
