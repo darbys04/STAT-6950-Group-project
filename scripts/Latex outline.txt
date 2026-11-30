@@ -1,4 +1,4 @@
-\documentclass[aspectratio=169, 12pt]{beamer}
+\documentclass[aspectratio=43, 12pt]{beamer}
 
 % --- Unbranded & Minimal Theme Setup ---
 \useoutertheme[compress]{miniframes} % Enables compact top section dots
@@ -49,9 +49,9 @@
 
 \begin{frame}{Study Motivation}
 \begin{itemize} 
-    \item "Burnout is defined as a psychological syndrome that emerges from work-related chronic stress." \cite{WHO}
+    \item "Burnout is defined as a psychological syndrome that emerges from work-related chronic stress."
 
-    \item "The aim of this study was to explore the correlations between various wellbeing and mental health factors and burnout, to provide a clearer understanding of the struggles of staff reporting this experience."\cite{1}
+    \item "The aim of this study was to explore the correlations between various wellbeing and mental health factors and burnout, to provide a clearer understanding of the struggles of staff reporting this experience."
 
     \item The researchers conclude that burnout can be predicted by a small set of emotional and wellbeing factors, and suggest that attention to these significant predictors could form the basis for wellbeing programs.
     
@@ -170,7 +170,7 @@
 \end{columns}
 \end{frame}
 
-\begin{frame} {Correlation Matrix}
+\begin{frame}{Correlation Matrix}
 \begin{columns}[c]
     % Left-column: Figure
     \begin{column}{0.5 \textwidth}
