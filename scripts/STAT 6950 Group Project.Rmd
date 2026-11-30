@@ -80,6 +80,7 @@ summary(lm.reduced)
 If we take the predictors that are considered to be significant under the standard 0.05 threshold with the model that only contains the variables with variance inflation factors less than 3 from the original 36 predictor model, then we would fit a model on 'physical', 'meaning purpose', 'apathetic', and motivated'
 
 ```{r reduced-model}
+# using the 'significant' variables
 # to be clear, this model takes the significant predictors (p>0.05) for the model
 # of reduced variance inflation (cutting the 3+ threshold) from the 36 
 # predictor model
@@ -143,19 +144,6 @@ Number.of.entries <- c(23,9,24,12,22,17,13,16,12,15,7,8,6,6,5,15,9)
 S1.Table <- data.frame(Months, Number.of.entries)
 
 S1.Table
-```
-
-> The purpose of the following code is an attempt to replicate th 'S1 Fig. Distribution'
-
-```{r}
-# recreating the 'S1 Fig. Distribution'
-# sig_variables$self_compassion <- sig_variables$self_compassion + 10.01
-sig_variables_no_10 <- sig_variables %>% filter(self_compassion != 10)
-p1 <- ggplot(data = sig_variables_no_10, aes(x= self_compassion)) + geom_histogram(bins = 10, color = "red") + labs(x = "Self-Compassion Scores", y = "Counts", title = "S1 Fig. Distribution Without Score 10")
-
-p2 <- ggplot(data = sig_variables, aes(x= self_compassion)) + geom_histogram(bins = 10, color = "red") + labs(x = "Self-Compassion Scores", y = "Counts", title = "S1 Fig. Distribution")
-
-p1+p2
 ```
 
 ### Note from SD: does this section of text mean something different from the text before the previous code block?
@@ -383,31 +371,40 @@ Using the same five folds in each of the ten repetitions for both models, we obt
 
 Our closer reconstruction of Table 2, using all 13 named predictors and the spreadsheet as released, produced a mean validation score `r sprintf("%.4f", abs(mean(cv_results_13$Mean_R2) - 0.7103))` away from the published mean of 0.7103. In keeping with the above histograms and ANCOVA results, this shows that following the reported methods with the released data did not reproduce every published result. The paper reports the average score for each repetition, but the original fold assignments are unavailable, so we cannot determine how much of the remaining CV difference is due to the choice of folds.
 
+# Jack, Again
+
 ## Correlation Matrix
 
+### Manual Computation
+
+- $\hat{\boldsymbol{\beta}}=(\boldsymbol{X}^T\boldsymbol{X})^{-1}\boldsymbol{X}^T\boldsymbol{Y}$, is an 8 dimensional vector
+- $Var(\hat{\boldsymbol{\beta}}\mid\boldsymbol{X})=\sigma^2{(\boldsymbol{X}^T\boldsymbol{X})}^{-1}$ is an 8x8 matrix
+
 ```{r}
+
 # creating the correlation matrix for the fitted model with the variables deemed
 # significant under the 36-variable model
 
 # this is the response variable: burnout
 Y <- sig_variables$burnout
-# here is the matrix for the predictors for the model, including the intercept
+
+# X-matrix
 X.mat <- cbind(rep(1, nrow(sig_variables)), sig_variables$apathetic, sig_variables$self_compassion, sig_variables$compassion_fatigue, sig_variables$mental_wellbeing, sig_variables$depression, sig_variables$receptive, sig_variables$connectedness)
 
 # here is the matrix for the estimates of the coefficients
 beta.hat <- solve(t(X.mat) %*% X.mat) %*% t(X.mat) %*% Y; #beta.hat
+
 # calculating degrees of freedom; rows-columns
 df <- nrow(X.mat) - ncol(X.mat)
-# calculating the residual sums of squares for the model
+
+# Residual sums of squares
 RSS <- t(Y-X.mat %*% beta.hat) %*% (Y-X.mat %*% beta.hat)
+
 # calculating sigma.hat
 sigma.hat <- as.numeric(sqrt(RSS/df))
-# this is the covariance matrix
-# recall that the variance for each of the predictors
-# are on the diagonals
-covariance_matrix <- sigma.hat^2*solve(t(X.mat) %*% X.mat); #covariance_matrix
 
-# obtaining the standard errors for the beta hats
+# covariance matrix
+covariance_matrix <- sigma.hat^2*solve(t(X.mat) %*% X.mat); #covariance_matrix
 
 # here are the standard errors for the beta.hats
 diagonal_matrix <- as.matrix(sqrt(diag(covariance_matrix)))
@@ -417,38 +414,23 @@ n <- nrow(covariance_matrix)
 
 diagonal_matrix
 
-```
 
-```{r}
 # coding a correlation matrix
 
+# creating an empty 8x8 matrix
+# this will be used to create the correlation matrix through a manual approach
 correlation_matrix <- matrix(NA, nrow = 8, ncol = 8)
-
-# this is a for-loop to create a correlation
-
-# this can be shortened if a function is written?
-
+# correlation is Cov(I,J)/[SD(I)*SD(J)]
+# the diagonal entries are the variances
+# all other entries are covariances
 for (i in 1:8) {
   for (j in 1:8) {
     correlation_matrix[i,j] <- covariance_matrix[i,j] <- covariance_matrix[i,j]/sqrt(covariance_matrix[i,i]*covariance_matrix[j,j])
   }
 }
 
-
-
-# visual display for correlation; one using the 'correlation package'
-# this first one is without the numeric variables
-
-display.matrix <- cor_lower(correlation(sig_variables, redundant = TRUE))
-
-if (require("ggplot2")) {
-  ggplot(display.matrix, aes(x = Parameter2, y = Parameter1, fill = r)) +
-    geom_tile() + theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) + labs(title = "Correlation Matrix")
-  
-}
-
-# this is done using the corrplot and the 'see' packages
 cor_matrix <- cor(sig_variables)
+# visual display for the correlation matrix
 correlation_matrix <- corrplot(cor_matrix, method = 'number', type = 'lower',diag = FALSE, tl.cex = 0.8, number.cex = 0.8, cl.cex = 0.8, title = "Correlation Matrix for \"Significant\" predictors", mar = c(0,0,3,0)); correlation_matrix
 
 
