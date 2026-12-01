@@ -102,19 +102,19 @@
     
 \end{frame}
 
-\begin{frame}{What did we try to reproduce}
+\begin{frame}{Methods for Reproduction}
 \begin{enumerate}
     \item Multiple Linear Regression analysis
     \begin{enumerate}
         \item To see which emotions are associated with burnout
     \end{enumerate}
-    \item 5-Fold Cross Validation
-    \begin{enumerate}
-        \item To see if the model can predict a withheld burnout score
-    \end{enumerate}
     \item Spearman Correlation and Variance Inflation Factors
     \begin{enumerate}
         \item To see if predictors are correlated with each other
+    \end{enumerate}
+    \item 5-Fold Cross Validation
+    \begin{enumerate}
+        \item To see if the model can predict a withheld burnout score
     \end{enumerate}
     \item Analysis of Covariance
     \begin{enumerate}
@@ -129,25 +129,25 @@
 \begin{frame} {Variables Used in the Model}
 \begin{itemize}
     \item The fitted regression model uses a selection of 8 of the "wellbeing" factors, determined by selecting the predictors that when subjected to a t-test produced a p-value of less than 0.05
-     \item the predictor variables are apathetic (A), depression (D),self-compassion (SC), compassion\_fatigue (CF), mental\_wellbeing (MW), receptive (RE), and connectedness (CO)
+     \item The predictor variables are apathetic (A), depression (D), self-compassion (SC), compassion\_fatigue (CF), mental\_wellbeing (MW), receptive (RE), and connectedness (CO)
       \begin{itemize}
-          \item the binary/indicator variables are depression, receptive, and connectedness
-          \item the remaining variables are ordinally scaled
+          \item The binary/indicator variables are depression, receptive, and connectedness
+          \item The remaining variables are continuous
       \end{itemize}
  \end{itemize}
 \end{frame}
 
 \begin{frame} {Their Regression Model}
 \begin{itemize}
-\item define the response $Y_j$ as the true burnout score for journal entry $j$
-\item fit a model on the significant predictors described in the previous slide
+\item Define the response $Y_j$ as the true burnout score for journal entry $j$
+\item Fit a model on the significant predictors described in the previous slide
 \begin{itemize}
-        \item their variance function is that of a typical OLS model: $Var(\bar{Y}|\textbf{X})=\sigma^2$
-        \item their model is $Y_j=\beta_0+\beta_AX_{Aj}+\beta_{SC}X_{SCj}+\beta_{CF}X_{CFj}+\beta_{MW}X_{Mwj}+\beta_DU_{Dj}+\beta_{RE}U_{REj}+\beta_{CO}U_{COj} + \epsilon_j, \epsilon_j \overset{ind} \sim N(0, \sigma^2)$
+        \item Their variance function is that of a typical OLS model: $Var(\bar{Y}|\textbf{X})=\sigma^2$
+        \item Their model is $Y_j=\beta_0+\beta_AX_{Aj}+\beta_{SC}X_{SCj}+\beta_{CF}X_{CFj}+\beta_{MW}X_{Mwj}+\beta_DU_{Dj}+\beta_{RE}U_{REj}+\beta_{CO}U_{COj} + \epsilon_j, \epsilon_j \overset{ind} \sim N(0, \sigma^2)$
 \end{itemize}
-\item assuming the number of journal entries per person is independent, WLS would be more appropriate  $j=\{1,\ldots,n_i\}$: $\bar{Y}_i=\frac{1}{n_i}\sum_{j=1}^{n_i}Y_{ij}$
+\item Assuming the number of journal entries per person is independent, WLS would be more appropriate  $j=\{1,\ldots,n_i\}$: $\bar{Y}_i=\frac{1}{n_i}\sum_{j=1}^{n_i}Y_{ij}$
 \begin{itemize}
-    \item this accounts for the fact that multiple observations/rows of data in the dataset correspond to the same person 'i'
+    \item This accounts for the fact that multiple observations correspond to the same person 'i'
 \end{itemize}
 \end{itemize}
 \end{frame}
@@ -174,8 +174,8 @@
 \end{column}
 \begin{column}{0.5 \textwidth}
 \begin{itemize}
-    \item receptive and connectedness have the highest variance inflation factors, although these are well-within the VIF threshold of 10
-    \item recall that $VIF_j=\frac{1}{1-R^2_j}$, thus the more highly correlated any two variables are, the variances will be larger
+    \item Receptive and connectedness have the highest variance inflation factors, although these are well-within the VIF threshold of 10
+    \item Recall that $VIF_j=\frac{1}{1-R^2_j}$, thus the more highly correlated any two variables are, the variances will be larger
 \end{itemize}
     
  \end{column}
@@ -195,16 +195,16 @@
  \begin{column}{0.5 \textwidth}
  % Right-column: bullet points
     \begin{itemize}
-        \item the correlation matrix for the variables in the model is shown
-        \begin{itemize}
-            \item this is a triangular matrix without the diagonal 
-        \end{itemize}
-        \item strongest correlation between receptive and connectedness $(r_{RE,CO}=0.77)$
-        \item strongest negative correlation is between depression and burnout $(r_{D,B}=-0.40)$
+        \item See the correlation matrix for the variables in the model to the left (triangular matrix without the diagonal)
+        \item Strongest absolute correlation between receptive and connectedness $(r_{RE,CO}=0.77)$
+        \item Strongest negative correlation is between depression and burnout $(r_{D,B}=-0.40)$
     \end{itemize}
     \end{column}
  \end{columns}
 \end{frame}
+
+% --- SECTION 3 ---
+\section{Cross Validation}
 
 \begin{frame}{What is k-fold Cross Validation?}
 \begin{itemize}
@@ -225,7 +225,7 @@
     \end{itemize}
     \item    They calculated an $R^2$ for each of the 50 rounds, then took the average $R^2$ over all rounds
     \begin{itemize}
-        \item They reported a final average $R^2$ of 0.71, and concluded that "more than 70\% of the variance in burnout as described by extent of work satisfaction can be explained by the independent variables ." 
+        \item They reported a final average $R^2$ of 0.71, and concluded that "more than 70\% of the variance in burnout as described by extent of work satisfaction can be explained by the independent variables." 
 \begin{figure}
     \centering
     \includegraphics[width=1\linewidth]{JournalCVReported.PNG}
@@ -271,7 +271,7 @@
 \end{itemize}
 \end{frame}
 
-% --- SECTION 3 ---
+% --- SECTION 4 ---
 \section{ANCOVA}
 
 \begin{frame}{What is ANCOVA?}
@@ -309,9 +309,10 @@
 
 \begin{frame}{Method: Model Specification \& Reported Results}
     \begin{itemize}
-        \item \textbf{Dependent Variable:} Fatigue
+        \item \textbf{Dependent Variable:} Burnout
         \item \textbf{Categorical Predictor:} Binned self-compassion (chosen for its near-uniform distribution after removing ``lazy'' responses)
-        \item \textbf{Included Covariates (12 total):} Worry, apathetic, curious, fear of harm, avoidance, compassion fatigue, dissociation, perception, mental wellbeing, depression, receptive, connectedness
+        \item \textbf{Model predictors (6):} Apathetic, compassion fatigue, mental wellbeing, depression, receptive, connectedness
+        \item \textbf{Additional Covariates (6):} Worry, curious, fear of harm, avoidance, dissociation, perception
         \item \textbf{Reported Findings $\rightarrow$ Authors' Conclusions:}
         \begin{itemize}
             \item $p < 0.05$ for all variables except worry and perception $\rightarrow$ Justifies keeping them in the prior MLR model
@@ -337,30 +338,30 @@
 
 \begin{frame}{Methodological Critique}
     \begin{itemize}
-        \item \textbf{Unjustified ANCOVA:} Without clearly pre-specified covariates, ANCOVA offers no advantage over their original MLR
+        \item \textbf{Unjustified ANCOVA:} Without clearly pre-specified covariates, ANCOVA offers no advantage over their original MLR model
         \item \textbf{Loss of Information:} Weak statistical justification for binning a continuous variable
-        \item \textbf{Opaque Variable Selection:} No rationale provided for the 12 covariates included in the model
+        \item \textbf{Opaque Variable Selection:} No rationale provided for the additional 6 covariates included in their model
         \item \textbf{Figure Errors:} Reported histograms do not match the data (potentially due to swapped variable labels)
         \item \textbf{Model Mismatch:} Authors draw conclusions about a \textit{categorical} variable to validate a model where that same variable is \textit{continuous}
     \end{itemize}
 \end{frame}
 
 
-% --- SECTION 4 ---
+% --- SECTION 5 ---
 \section{Conclusion}
 
 \begin{frame}{Main Points/Conclusion}
 \begin{itemize}
-    \item burnout ('psychological distress') was modeled based on seven 'wellbeing' factors based on 219 journal entries from 73 participants
+    \item Burnout ('psychological distress') was modeled based on seven 'wellbeing' factors from 219 journal entries across 73 participants
     \begin{itemize}
-        \item MLR model fit considering each journal entry 'j' as independent observations, which is faulty, considering journal entries from the same person may be similar (subject IDs are not provided)
+        \item MLR treated each journal entry 'j' as independent observations, violating independence (subject IDs not provided)
     \end{itemize}
-    \item unsuccessful attempts at replicating results from the paper:
+    \item Paper results replication unsuccessful:
     \begin{itemize}
     \item 5-fold Cross Validation replications did not approximate their claimed $R^2$ value of 0.71
     \item Unsuccessful attempt to reproduce their ANCOVA results
     \end{itemize}
-    \item Potential mistakes on their part with their excel file; discrepancies with certain variables regarding indicator or continuous status
+    \item Potential data file errors on their part could explain variable type (indicator vs continuous) discrepancies
 \end{itemize}
     
 \end{frame}
