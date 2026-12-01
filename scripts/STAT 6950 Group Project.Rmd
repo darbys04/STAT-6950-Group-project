@@ -32,9 +32,9 @@ raw_data <- read_xlsx("../data/pone.0302604.s004.xlsx", skip = 1) |>
 ## Recreation of 'S1 Table'
 
 ```{r}
-# This # manually creating their "S1 Table" for the number of online diary entries for each month Months <- c("January 2021", "February 2021", "March 2021", "April 2021", "May 2021", "June 2021", "July 2021", " August 2021", "September 2021", "October 2021", "November 2021", "December 2021", "January 2022", "February 2022", "March 2022", "April 2022", "May 2022")
+# This # manually creating their "S1 Table" for the number of online diary entries for each month 
+Months <- c("January 2021", "February 2021", "March 2021", "April 2021", "May 2021", "June 2021", "July 2021", " August 2021", "September 2021", "October 2021", "November 2021", "December 2021", "January 2022", "February 2022", "March 2022", "April 2022", "May 2022")
 
-mutate(VIF_range = ifelse(values > 4, "4-5", ifelse(values < 4 & values > 3, "3-4", ifelse(values < 3 & values > 2, "2-3", ifelse(values < 2 & values > 1, "1-2", "less than 1")))))
 Number.of.entries <- c(23,9,24,12,22,17,13,16,12,15,7,8,6,6,5,15,9)
 
 S1.Table <- data.frame(Months, Number.of.entries)
@@ -56,22 +56,6 @@ sig_variables <- raw_data %>% select(burnout,apathetic, self_compassion, compass
 - the authors of the article mentioned that the predictors explain about 70% of the variation in burnout (when including the 'non-statistically significant' predictors) (if they meant all variables included in the raw data, then this seems plausible)
 
   - if they included just three 'non-significant' variables that they seem to view as important: *worry*, *dissociation*, and *perception*, then the $R^2 \approx 0.556$
-
-#### Model with significant variables plus worry, dissociation, and perception
-
-```{r}
-raw_data_reduced <- raw_data %>% select(variance_inflation_factors_reduced$variables, burnout)
-
-# this is a model where they include three predictors that were not determined to be significant, but they seemed to believe that they should have
-
-fitted_variables <- raw_data %>% select(burnout,apathetic, self_compassion, compassion_fatigue, mental_wellbeing,depression,receptive,connectedness, worry, dissociation, perception)
-
-# significant variables plus dissociation, worry, and perception
-
-fitted.lm <- lm(burnout ~., data = fitted_variables)
-
-summary(fitted.lm)$r.squared
-```
 
 #### Model used for Jack's slide with notation
 
@@ -158,6 +142,22 @@ summary(lm.reduced)
 # 
 lm.reduced.sig <- lm(burnout ~ physical + meaning_purpose + apathetic, data = raw_data_reduced)
 summary(lm.reduced.sig)$r.squared
+```
+
+#### Model with significant variables plus worry, dissociation, and perception
+
+```{r}
+raw_data_reduced <- raw_data %>% select(variance_inflation_factors_reduced$variables, burnout)
+
+# this is a model where they include three predictors that were not determined to be significant, but they seemed to believe that they should have
+
+fitted_variables <- raw_data %>% select(burnout,apathetic, self_compassion, compassion_fatigue, mental_wellbeing,depression,receptive,connectedness, worry, dissociation, perception)
+
+# significant variables plus dissociation, worry, and perception
+
+fitted.lm <- lm(burnout ~., data = fitted_variables)
+
+summary(fitted.lm)$r.squared
 ```
 
 # Sam
