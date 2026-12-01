@@ -9,8 +9,6 @@ output: pdf_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-# Jack
-
 ```{r, include=FALSE}
 library(tidyverse)
 library(readxl)
@@ -29,14 +27,14 @@ raw_data <- read_xlsx("../data/pone.0302604.s004.xlsx", skip = 1) |>
 #view(raw_data)
 ```
 
- Recreation
+# Jack
 
-### Recreation of 'S1 Table'
+## Recreation of 'S1 Table'
 
 ```{r}
 # This # manually creating their "S1 Table" for the number of online diary entries for each month Months <- c("January 2021", "February 2021", "March 2021", "April 2021", "May 2021", "June 2021", "July 2021", " August 2021", "September 2021", "October 2021", "November 2021", "December 2021", "January 2022", "February 2022", "March 2022", "April 2022", "May 2022")
 
-  mutate(VIF_range = ifelse(values > 4, "4-5", ifelse(values < 4 & values > 3, "3-4", ifelse(values < 3 & values > 2, "2-3", ifelse(values < 2 & values > 1, "1-2", "less than 1")))))
+mutate(VIF_range = ifelse(values > 4, "4-5", ifelse(values < 4 & values > 3, "3-4", ifelse(values < 3 & values > 2, "2-3", ifelse(values < 2 & values > 1, "1-2", "less than 1")))))
 Number.of.entries <- c(23,9,24,12,22,17,13,16,12,15,7,8,6,6,5,15,9)
 
 S1.Table <- data.frame(Months, Number.of.entries)
@@ -51,14 +49,13 @@ S1.Table
 sig_variables <- raw_data %>% select(burnout,apathetic, self_compassion, compassion_fatigue, mental_wellbeing,depression,receptive,connectedness)
 ```
 
-
 - The **burnout variable** is considered to be the response variable
 
-
 - 'Non-significant' predictors include includes 'worry,' 'dissociation,', and 'perception,'
-- the authors of the article mentioned that the predictors explain about 70% of the variation in burnout (when including the 'non-statistically significant' predictors) (if they meant all variables included in the raw data, then this seems plausible)
-  * if they included just three 'non-significant' variables that they seem to view as important: *worry*, *dissociation*, and *perception*, then the $R^2 \approx 0.556$
 
+- the authors of the article mentioned that the predictors explain about 70% of the variation in burnout (when including the 'non-statistically significant' predictors) (if they meant all variables included in the raw data, then this seems plausible)
+
+  - if they included just three 'non-significant' variables that they seem to view as important: *worry*, *dissociation*, and *perception*, then the $R^2 \approx 0.556$
 
 #### Model with significant variables plus worry, dissociation, and perception
 
@@ -76,16 +73,15 @@ fitted.lm <- lm(burnout ~., data = fitted_variables)
 summary(fitted.lm)$r.squared
 ```
 
-
 #### Model used for Jack's slide with notation
 
 - The MLR model being used here models burnout on apathetic, self_compassion, compassion_fatigue, mental_wellbeing, depression, receptive, and connectedness
-  * the rationale for choosing these variables is that when each coefficient was subjected to a t-test with all the other variables included, these had p-values less than 0.05
-  * the $R^2$ is only about 0.50 here, and they were not too happy about here
+  - the rationale for choosing these variables is that when each coefficient was subjected to a t-test with all the other variables included, these had p-values less than 0.05
+  - the $R^2$ is only about 0.50 here, and they were not too happy about here
 
 > For burnout_reduced.one.lm, the predictor variables are self-compassion, apathetic, compassion_fatigue, mental_wellbeing, depression, receptive, and connectedness.
 
-* The $R^2$ from this model is about 0.5013
+- The $R^2$ from this model is about 0.5013
 
 ```{r}
 # creating a regression model for self_compassion on the predictor variables that are significant (the model Jack references in the slides)
@@ -99,8 +95,6 @@ summary(burnout_reduced.one.lm)
 # obtaining the variance inflation factors for the predictor variables in the model
 vif(burnout_reduced.one.lm)
 ```
-
-
 
 ## Variable Selection by VIF
 
@@ -193,10 +187,10 @@ Neither of these histograms match the one reported in the paper (S1 Fig), but th
 
 ### Bin self_compassion (as reported)
 
-Note, it is not clear from the paper why the variables that are included in the ANCOVA model are selected. I have included variables here based on the paper's reported results.
+Note, it is unclear from the paper why the covariates included in the ANCOVA model along with the MLR predictors were selected. I have included variables here based on the paper's reported results.
 
 ```{r}
-# Bin self compassion and select reported variables
+# Bin self compassion and select variables for analysis
 ancova_data <- raw_data |>
   select(worry, apathetic, self_compassion, curious,
          fear_of_harm_from_others, avoidance, compassion_fatigue,
@@ -253,22 +247,29 @@ ancova_model$main
 
 Our findings differ significantly from the authors'. The paper indicates that "all the variables except worry and perception have a p-value below 0.05," but based on our model, only `worry`, `apathetic`, and `avoidance` are significant. Also, when discussing ANCOVA, the paper indicates that only one dependent variable should be binned, but notably `depression`, `receptive`, and `connectedness` are all binary (and thus categorical) variables.
 
+## ANCOVA Critique
+
+The paper fails to appropriately justify the necessity of ANCOVA by justifying its covariate selection. Additionally, by binning a variable that is continuous in the MLR model about which they wish to draw conclusions, they nullify their own results. Broadly speaking, their assertion that statistical significance is the ultimate criteria for variable inclusion in a model is flawed.
+
 # Zack
 
 ## Repeated five-fold cross-validation
 
 ```{r first repeated-five-fold-cv}
+# Set seed for replicability
 set.seed(6950)
 
 # Use the same response, predictors, and rows as Jack's 10-predictor model.
 cv_data <- model.frame(fitted.lm)
 cv_formula <- formula(fitted.lm)
 
+# Prepare results matrix
 fold_r2 <- matrix(
   NA_real_, nrow = 10, ncol = 5,
   dimnames = list(NULL, paste0("Fold_", 1:5))
 )
 
+# Perform cross validation
 for (r in 1:10) {
   fold_id <- sample(rep(1:5, length.out = nrow(cv_data)))
 
@@ -282,12 +283,14 @@ for (r in 1:10) {
   }
 }
 
+# Collate results
 cv_results <- data.frame(
   Repetition = 1:10,
   fold_r2,
   Mean_R2 = rowMeans(fold_r2)
 )
 
+# Print results
 knitr::kable(cv_results, digits = 3)
 ```
 
@@ -306,10 +309,10 @@ formula_13 <- update(
 table2_fit <- lm(formula_13, data = raw_data)
 cv_data_13 <- model.frame(table2_fit)
 
-# Confirm both models use the same diary entries in the same order.
+# Confirm both models use the same diary entries in the same order
 stopifnot(identical(rownames(cv_data_13), rownames(model.frame(fitted.lm))))
 
-# Use the same seed and fold assignment method as the 10-predictor chunk.
+# Use the same seed and fold assignment method as the 10-predictor chunk
 set.seed(6950)
 
 fold_r2_13 <- matrix(
@@ -339,11 +342,13 @@ cv_results_13 <- data.frame(
 knitr::kable(cv_results_13, digits = 3,
              caption = "Five-fold validation results for the 13-predictor model")
 
+# Create comparison table
 cv_comparison <- data.frame(
   Model = c("Group model (10 predictors)", "Table 2 model (13 predictors)"),
   Mean_CV_R2 = c(mean(cv_results$Mean_R2), mean(cv_results_13$Mean_R2))
 )
 
+# Report comparison results
 knitr::kable(cv_comparison, digits = 4,
              caption = "Mean validation R-squared across the same folds")
 ```
