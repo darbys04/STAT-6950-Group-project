@@ -63,16 +63,23 @@
         \item Researchers used a web-based self-monitoring and wellbeing screening diary called 'My Personal Wellbeing' 
         \begin{itemize}
             \item Consists of 26 wellbeing factors
+        \end{itemize}
+        \begin{itemize}
+            \item Some rated on a scale from -10 to +10 (Negative to Positive)
             \begin{itemize}
-                \item Some rated on a scale from -10 to +10 (Negative to Positive)
-                \item Some answered as a yes/no checkbox.
+                \item Treated as continuous data in model.
+            \end{itemize}
+            \item Some answered as a yes/no checkbox.
+            \begin{itemize}
+                \item Treated as categorical data in model.
             \end{itemize}
         \end{itemize}
-        \item Response variable \textbf{burnout} was measured using the \textbf{work satisfaction} factor
+        \item Response variable \textbf{burnout} was measured using the \textbf{work satisfaction} factor as a proxy.
         \begin{itemize}
-            \item -10 feeling exhaused and burnt out by work
+            \item -10 feeling exhausted and burnt out by work
             \item  +10 feeling energized and rewarded by work
         \end{itemize}
+        \item Researchers do not specify why \textbf{work satisfaction} is an appropriate proxy for \textbf{burnout}.
     \end{itemize}
     
 \end{frame}
@@ -84,7 +91,13 @@
         \item 73 participants with 219 total entries in the final dataset. 
         \begin{itemize}
         \item All participants had at least 2 entries
-        \end{itemize}
+    \end{itemize}
+    \item Some issues as you'll see:
+    \begin{itemize}
+        \item The researchers claim to be interested in changes over time, but do not account for this in any of their models.
+        \item The researchers do not account for journal entries being dependent.
+        \item Published data may have been altered between their analysis and final publication.
+    \end{itemize}
     \end{itemize}
     
 \end{frame}
