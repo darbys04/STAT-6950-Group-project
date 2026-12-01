@@ -115,28 +115,27 @@
 
 \begin{frame} {Variables Used in the Model}
 \begin{itemize}
-    \item The fitted regression model uses a selection of 8 "wellbeing" factors, determined by selecting the predictors with a t-test with p-value of less than 0.05
-     \item The predictor variables are apathetic (A), depression (D), self-compassion (SC), compassion\_fatigue (CF), mental\_wellbeing (MW), receptive (RE), and connectedness (CO)
+    \item The fitted regression model uses a selection of 8 of the "wellbeing" factors, determined by selecting the predictors that when subjected to a t-test produced a p-value of less than 0.05
+     \item the predictor variables are apathetic (A), depression (D),self-compassion (SC), compassion\_fatigue (CF), mental\_wellbeing (MW), receptive (RE), and connectedness (CO)
       \begin{itemize}
-          \item The binary/indicator variables are depression, receptive, and connectedness
-          \item The remaining variables are ordinally scaled
+          \item the binary/indicator variables are depression, receptive, and connectedness
+          \item the remaining variables are ordinally scaled
       \end{itemize}
-    \item Unfortunately, they do not use hierarchical modeling, and fit a model based on an individual journal entry, indicating that our outcome is $Y_j$
  \end{itemize}
 \end{frame}
 
-\begin{frame} {Their (Un)Weighted Model}
+\begin{frame} {Their Regression Model}
 \begin{itemize}
-\item Define the response $Y_j$ as the true burnout score for journal entry $j$
+\item define the response $Y_j$ as the true burnout score for journal entry $j$
+\item fit a model on the significant predictors described in the previous slide
 \begin{itemize}
-        \item Their variance function is that of a typical OLS model: $Var(\bar{Y}|\textbf{X})=\sigma^2$
-        \item Their model is $Y_j=\beta_0+\beta_AX_{Aj}+\beta_{SC}X_{SCj}+\beta_{CF}X_{CFj}+\beta_{MW}X_{Mwj}+\beta_DU_{Dj}+\beta_{RE}U_{REj}+\beta_{CO}U_{COj} + \epsilon_j, \epsilon_j \overset{ind} \sim N(0, \sigma^2)$
+        \item their variance function is that of a typical OLS model: $Var(\bar{Y}|\textbf{X})=\sigma^2$
+        \item their model is $Y_j=\beta_0+\beta_AX_{Aj}+\beta_{SC}X_{SCj}+\beta_{CF}X_{CFj}+\beta_{MW}X_{Mwj}+\beta_DU_{Dj}+\beta_{RE}U_{REj}+\beta_{CO}U_{COj} + \epsilon_j, \epsilon_j \overset{ind} \sim N(0, \sigma^2)$
 \end{itemize}
-\item A more appropriate model would use weighted least squares, where we compute the average burnout score for person $i$, provided $j=\{1,\ldots,n_i\}$: $\bar{Y}_i=\frac{1}{n_i}\sum_{j=1}^{n_i}Y_{ij}$
-    \begin{itemize}
-        \item A model taking into account weights for the average score for a person would be $\bar{Y}_{i\bullet}=\beta_0+\beta_A\bar{X}_{Ai\bullet}+\beta_{SC}\bar{X}_{SCi\bullet}+\beta_{CF}\bar{X}_{CFi\bullet}+\beta_{MW}\bar{X}_{MWi\bullet}+\beta_D\bar{U}_{Di \bullet} + \beta_{RE}\bar{U}_{REi\bullet}+\beta_{CO}\bar{U}_{COi\bullet}+\epsilon_{i\bullet}, \epsilon_{i \bullet} \overset{ind} \sim N(0, \frac{\sigma^2}{n_i})
-        $
-    \end{itemize}
+\item assuming the number of journal entries per person is independent, WLS would be more appropriate  $j=\{1,\ldots,n_i\}$: $\bar{Y}_i=\frac{1}{n_i}\sum_{j=1}^{n_i}Y_{ij}$
+\begin{itemize}
+    \item this accounts for the fact that multiple observations/rows of data in the dataset correspond to the same person 'i'
+\end{itemize}
 \end{itemize}
 \end{frame}
 
@@ -162,11 +161,8 @@
 \end{column}
 \begin{column}{0.5 \textwidth}
 \begin{itemize}
-    \item Receptive and connectedness have the highest variance inflation factors
-    \item Consider dropping connectedness or receptive from the model
-        \begin{itemize}
-            \item Recall that $VIF_j=\frac{1}{1-R^2_j}$, thus the more highly correlated any two variables are, the variances will be larger
-        \end{itemize}
+    \item receptive and connectedness have the highest variance inflation factors, although these are well-within the VIF threshold of 10
+    \item recall that $VIF_j=\frac{1}{1-R^2_j}$, thus the more highly correlated any two variables are, the variances will be larger
 \end{itemize}
     
  \end{column}
@@ -174,21 +170,24 @@
 \end{columns}
 \end{frame}
 
-\begin{frame}{Correlation Matrix}
+\begin{frame} {Correlation Matrix}
 \begin{columns}[c]
     % Left-column: Figure
     \begin{column}{0.5 \textwidth}
  \begin{figure}
  \centering
-        \includegraphics[width = 1\linewidth]{Jack_Correlation_Matrix_Fixed_Title.png}
+        \includegraphics[width = \linewidth]{Jack_Correlation_Matrix_Fixed_Title.png}
  \end{figure}
  \end{column}
  \begin{column}{0.5 \textwidth}
  % Right-column: bullet points
     \begin{itemize}
-        \item See the correlation matrix (triangular matrix without the diagonal) for the variables in the model to the left
-        \item Strongest correlation between receptive and connectedness $(r_{RE,CO}=0.77)$
-        \item Strongest negative correlation is between depression and burnout $(r_{D,B}=-0.40)$
+        \item the correlation matrix for the variables in the model is shown
+        \begin{itemize}
+            \item this is a triangular matrix without the diagonal 
+        \end{itemize}
+        \item strongest correlation between receptive and connectedness $(r_{RE,CO}=0.77)$
+        \item strongest negative correlation is between depression and burnout $(r_{D,B}=-0.40)$
     \end{itemize}
     \end{column}
  \end{columns}
@@ -337,6 +336,21 @@
 % --- SECTION 4 ---
 \section{Conclusion}
 
+\begin{frame}{Main Points/Conclusion}
+\begin{itemize}
+    \item burnout ('psychological distress') was modeled based on seven 'wellbeing' factors based on 219 journal entries from 73 participants
+    \begin{itemize}
+        \item MLR model fit considering each journal entry 'j' as independent observations, which is faulty, considering journal entries from the same person may be similar (subject IDs are not provided)
+    \end{itemize}
+    \item unsuccessful attempts at replicating results from the paper:
+    \begin{itemize}
+    \item 5-fold Cross Validation replications did not approximate their claimed $R^2$ value of 0.71
+    \item Unsuccessful attempt to reproduce their ANCOVA results
+    \end{itemize}
+    \item Potential mistakes on their part with their excel file; discrepancies with certain variables regarding indicator or continuous status
+\end{itemize}
+    
+\end{frame}
 \begin{frame}
     \centering
     \Huge\bfseries\color{osuscarlet} Questions?
